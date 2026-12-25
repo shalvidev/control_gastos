@@ -1,0 +1,258 @@
+.contenedor-listado {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.listado-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+h2 {
+    color: #0f172a;
+    margin: 0;
+    font-size: 20px;
+}
+
+.buscador {
+    flex: 1;
+    max-width: 280px;
+    min-width: 180px;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.buscador input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+}
+
+td {
+    color: #475569;
+    font-size: 14px;
+}
+
+.monto {
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-right: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-editar {
+    background: #2563eb;
+}
+
+.btn-editar:hover {
+    background: #1d4ed8;
+}
+
+.btn-eliminar,
+.btn-confirmar {
+    background: #dc2626;
+}
+
+.btn-eliminar:hover,
+.btn-confirmar:hover {
+    background: #b91c1c;
+}
+
+.btn-cancelar {
+    background: #64748b;
+}
+
+.btn-cancelar:hover {
+    background: #475569;
+}
+
+.sin-registros {
+    padding: 28px 16px;
+    text-align: center;
+    color: #64748b;
+}
+
+/* Tarjetas para móvil */
+.tarjetas-movil {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gasto-card {
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.gasto-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.gasto-card-top h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+.gasto-card-precio {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2563eb;
+    white-space: nowrap;
+}
+
+.gasto-card-desc {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.gasto-card-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.gasto-card-acciones button {
+    flex: 1;
+    margin-right: 0;
+    padding: 10px;
+}
+
+.cargando {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.paginacion-info {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.paginacion-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-pagina {
+    margin-right: 0;
+    padding: 9px 14px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-pagina:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.btn-pagina:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagina-estado {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    min-width: 52px;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .paginacion {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .paginacion-controles {
+        justify-content: space-between;
+    }
+
+    .btn-pagina {
+        flex: 1;
+    }
+    .contenedor-listado {
+        padding: 16px;
+    }
+
+    .buscador {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .tabla-contenedor {
+        display: none;
+    }
+
+    .tarjetas-movil {
+        display: flex;
+    }
+}

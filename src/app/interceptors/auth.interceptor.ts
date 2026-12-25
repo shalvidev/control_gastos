@@ -1,0 +1,37 @@
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { Injector, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { AuthService } from '../services/auth.service';
+
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const router = inject(Router);
+  const injector = inject(Injector);
+
+  const esPeticionApi = req.url.startsWith(environment.apiUrl);
+  const peticion = esPeticionApi
+    ? req.clone({ withCredentials: true })
+    : req;
+
+  return next(peticion).pipe(
+    catchError((error: unknown) => {
+      if (error instanceof HttpErrorResponse && error.status === 401 && esPeticionApi) {
+        const esRutaPublicaAuth =
+          req.url.includes('/auth/login') ||
+          req.url.includes('/auth/register') ||
+          req.url.includes('/auth/logout');
+
+        if (!esRutaPublicaAuth) {
+          injector.get(AuthService).establecerUsuario(null);
+          const urlActual = router.url;
+          if (!urlActual.startsWith('/login') && !urlActual.startsWith('/registro')) {
+            router.navigate(['/login']);
+          }
+        }
+      }
+
+      return throwError(() => error);
+    })
+  );
+};
