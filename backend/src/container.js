@@ -1,0 +1,71 @@
+const MySqlUsuarioRepository = require('./infrastructure/adapters/persistence/mysql-usuario.repository');
+const MySqlGastoRepository = require('./infrastructure/adapters/persistence/mysql-gasto.repository');
+const BcryptPasswordHasher = require('./infrastructure/adapters/security/bcrypt-password-hasher');
+const JwtTokenService = require('./infrastructure/adapters/security/jwt-token.service');
+
+const RegistrarUsuarioUseCase = require('./application/use-cases/auth/registrar-usuario.use-case');
+const IniciarSesionUseCase = require('./application/use-cases/auth/iniciar-sesion.use-case');
+const VerificarSesionUseCase = require('./application/use-cases/auth/verificar-sesion.use-case');
+const ListarGastosUseCase = require('./application/use-cases/gastos/listar-gastos.use-case');
+const CrearGastoUseCase = require('./application/use-cases/gastos/crear-gasto.use-case');
+const ActualizarGastoUseCase = require('./application/use-cases/gastos/actualizar-gasto.use-case');
+const EliminarGastoUseCase = require('./application/use-cases/gastos/eliminar-gasto.use-case');
+
+const AuthController = require('./infrastructure/http/controllers/auth.controller');
+const GastosController = require('./infrastructure/http/controllers/gastos.controller');
+const { crearAuthMiddleware } = require('./infrastructure/http/middlewares/auth.middleware');
+const { crearAuthRoutes } = require('./infrastructure/http/routes/auth.routes');
+const { crearGastosRoutes } = require('./infrastructure/http/routes/gastos.routes');
+const { crearApp } = require('./infrastructure/http/app');
+
+function crearAplicacionHexagonal({ config, pool }) {
+    // Adaptadores secundarios
+    const usuarioRepository = new MySqlUsuarioRepository(pool);
+    const gastoRepository = new MySqlGastoRepository(pool);
+    const passwordHasher = new BcryptPasswordHasher();
+    const tokenService = new JwtTokenService({ secret: config.jwtSecret });
+
+    // Casos de uso
+    const registrarUsuarioUseCase = new RegistrarUsuarioUseCase({
+        usuarioRepository,
+        passwordHasher,
+        tokenService
+    });
+    const iniciarSesionUseCase = new IniciarSesionUseCase({
+        usuarioRepository,
+        passwordHasher,
+        tokenService
+    });
+    const verificarSesionUseCase = new VerificarSesionUseCase({
+        usuarioRepository,
+        tokenService
+    });
+
+    const listarGastosUseCase = new ListarGastosUseCase({ gastoRepository });
+    const crearGastoUseCase = new CrearGastoUseCase({ gastoRepository });
+    const actualizarGastoUseCase = new ActualizarGastoUseCase({ gastoRepository });
+    const eliminarGastoUseCase = new EliminarGastoUseCase({ gastoRepository });
+
+    // Adaptadores primarios (HTTP)
+    const verificarToken = crearAuthMiddleware(verificarSesionUseCase);
+
+    const authController = new AuthController({
+        registrarUsuarioUseCase,
+        iniciarSesionUseCase,
+        esProduccion: config.esProduccion
+    });
+
+    const gastosController = new GastosController({
+        listarGastosUseCase,
+        crearGastoUseCase,
+        actualizarGastoUseCase,
+        eliminarGastoUseCase
+    });
+
+    const authRouter = crearAuthRoutes({ authController, verificarToken });
+    const gastosRouter = crearGastosRoutes({ gastosController, verificarToken });
+
+    return crearApp({ config, authRouter, gastosRouter });
+}
+
+module.exports = { crearAplicacionHexagonal };

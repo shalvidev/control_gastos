@@ -1,0 +1,76 @@
+<div class="app-shell">
+
+    <app-navbar [vistaActual]="vistaActual" [nombreUsuario]="nombreUsuario" [emailUsuario]="emailUsuario"
+        [totalRegistros]="totalRegistros" [cerrandoSesion]="cerrandoSesion" (cambiarVista)="seleccionarVista($event)"
+        (nuevoGasto)="nuevoGasto()" (cerrarSesion)="cerrarSesion()">
+    </app-navbar>
+
+    <main class="dashboard">
+
+        <div class="alerta-error" *ngIf="mensajeError" role="alert">
+            {{ mensajeError }}
+        </div>
+
+        <div class="alerta-exito" *ngIf="mensajeExito" role="status">
+            {{ mensajeExito }}
+        </div>
+
+        <section *ngIf="vistaActual === 'resumen'" class="vista-resumen">
+            <div class="resumen">
+                <div class="tarjeta">
+                    <span>Total de gastos</span>
+                    <h2>{{ totalGastos | currency:'MXN':'symbol':'1.2-2' }}</h2>
+                </div>
+
+                <div class="tarjeta">
+                    <span>Registros</span>
+                    <h2>{{ totalRegistros }}</h2>
+                </div>
+            </div>
+
+            <div class="acciones-rapidas">
+                <button type="button" class="btn-primario" (click)="nuevoGasto()">
+                    + Registrar gasto
+                </button>
+                <button type="button" class="btn-secundario" (click)="seleccionarVista('gastos')">
+                    Ver mis gastos
+                </button>
+            </div>
+
+            <div class="recientes" *ngIf="movimientosRecientes.length > 0">
+                <div class="recientes-header">
+                    <h3>Movimientos recientes</h3>
+                    <button type="button" class="link-ver-todos" (click)="seleccionarVista('gastos')">
+                        Ver todos
+                    </button>
+                </div>
+
+                <div class="reciente-item" *ngFor="let item of movimientosRecientes">
+                    <div class="reciente-info">
+                        <strong>{{ item.producto }}</strong>
+                        <span>{{ item.descripcion || 'Sin descripción' }}</span>
+                    </div>
+                    <strong class="reciente-monto">
+                        {{ item.precio | currency:'MXN':'symbol':'1.2-2' }}
+                    </strong>
+                </div>
+            </div>
+        </section>
+
+        <section *ngIf="vistaActual === 'registrar'" class="seccion-formulario">
+            <app-gasto-form [gastoEditar]="gastoEditar" [guardando]="guardandoGasto" (guardar)="guardarGasto($event)"
+                (cancelar)="cancelarEdicion()">
+            </app-gasto-form>
+        </section>
+
+        <section *ngIf="vistaActual === 'gastos'" class="seccion-listado">
+            <app-gasto-list [gastos]="gastos" [paginaActual]="paginaActual" [totalPaginas]="totalPaginas"
+                [totalItems]="totalFiltrados" [limite]="limitePorPagina" [cargando]="cargandoGastos"
+                [busquedaInicial]="busquedaActual" (editar)="editarGasto($event)" (eliminar)="eliminarGasto($event)"
+                (cambiarPagina)="cambiarPagina($event)" (buscar)="buscarGastos($event)">
+            </app-gasto-list>
+        </section>
+
+    </main>
+
+</div>

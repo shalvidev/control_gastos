@@ -1,0 +1,129 @@
+<div class="contenedor-listado">
+
+    <div class="listado-header">
+        <h2>Mis gastos</h2>
+
+        <div class="buscador">
+            <input type="search" [ngModel]="busqueda" (ngModelChange)="onBusquedaChange($event)"
+                placeholder="Buscar gasto..." aria-label="Buscar gasto por producto o descripción" />
+        </div>
+    </div>
+
+    @if (cargando && gastos.length === 0) {
+    <div class="sin-registros">
+        <p>Cargando gastos...</p>
+    </div>
+    } @else if (gastos.length === 0 && !busqueda.trim()) {
+    <div class="sin-registros">
+        <p>Aún no tienes gastos registrados.</p>
+    </div>
+    } @else if (gastos.length === 0) {
+    <div class="sin-registros">
+        <p>No se encontraron gastos con "{{ busqueda }}".</p>
+    </div>
+    } @else {
+
+    <div class="tabla-contenedor" [class.cargando]="cargando">
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (gasto of gastos; track gasto.id) {
+                <tr>
+                    <td>{{ gasto.producto }}</td>
+
+                    <td class="monto">
+                        {{ gasto.precio | currency:'MXN':'symbol':'1.2-2' }}
+                    </td>
+
+                    <td>{{ gasto.descripcion || 'Sin descripción' }}</td>
+
+                    <td class="acciones">
+                        @if (confirmandoId === gasto.id) {
+                        <button class="btn-confirmar" type="button" (click)="confirmarEliminacion(gasto.id)">
+                            Confirmar
+                        </button>
+                        <button class="btn-cancelar" type="button" (click)="cancelarConfirmacion()">
+                            No
+                        </button>
+                        } @else {
+                        <button class="btn-editar" type="button" (click)="editarGasto(gasto)">
+                            Editar
+                        </button>
+                        <button class="btn-eliminar" type="button" (click)="solicitarConfirmacion(gasto.id)">
+                            Eliminar
+                        </button>
+                        }
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="tarjetas-movil" [class.cargando]="cargando">
+        @for (gasto of gastos; track gasto.id) {
+        <article class="gasto-card">
+            <div class="gasto-card-top">
+                <h3>{{ gasto.producto }}</h3>
+                <span class="gasto-card-precio">
+                    {{ gasto.precio | currency:'MXN':'symbol':'1.2-2' }}
+                </span>
+            </div>
+
+            <p class="gasto-card-desc">
+                {{ gasto.descripcion || 'Sin descripción' }}
+            </p>
+
+            <div class="gasto-card-acciones">
+                @if (confirmandoId === gasto.id) {
+                <button class="btn-confirmar" type="button" (click)="confirmarEliminacion(gasto.id)">
+                    ¿Eliminar?
+                </button>
+                <button class="btn-cancelar" type="button" (click)="cancelarConfirmacion()">
+                    Cancelar
+                </button>
+                } @else {
+                <button class="btn-editar" type="button" (click)="editarGasto(gasto)">
+                    Editar
+                </button>
+                <button class="btn-eliminar" type="button" (click)="solicitarConfirmacion(gasto.id)">
+                    Eliminar
+                </button>
+                }
+            </div>
+        </article>
+        }
+    </div>
+
+    <div class="paginacion" *ngIf="totalItems > 0">
+        <span class="paginacion-info">
+            Mostrando {{ inicioRango }}–{{ finRango }} de {{ totalItems }}
+        </span>
+
+        <div class="paginacion-controles">
+            <button type="button" class="btn-pagina" (click)="irAPagina(paginaActual - 1)"
+                [disabled]="paginaActual <= 1 || cargando">
+                Anterior
+            </button>
+
+            <span class="pagina-estado">
+                {{ paginaActual }} / {{ totalPaginas }}
+            </span>
+
+            <button type="button" class="btn-pagina" (click)="irAPagina(paginaActual + 1)"
+                [disabled]="paginaActual >= totalPaginas || cargando">
+                Siguiente
+            </button>
+        </div>
+    </div>
+    }
+
+</div>

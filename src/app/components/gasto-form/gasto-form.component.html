@@ -1,0 +1,43 @@
+<div class="formulario">
+
+    <h2>
+        {{ gasto.id ? 'Editar gasto' : 'Registrar nuevo gasto' }}
+    </h2>
+
+    <form (ngSubmit)="guardarGasto()">
+
+        <div class="campo">
+            <label for="producto">Producto</label>
+            <input id="producto" type="text" name="producto" [(ngModel)]="gasto.producto" placeholder="Ej. Despensa"
+                maxlength="150" required />
+        </div>
+
+        <div class="campo">
+            <label for="precio">Precio</label>
+            <input id="precio" type="number" name="precio" [(ngModel)]="gasto.precio" placeholder="Ej. 250" min="0.01"
+                max="9999999999.99" step="0.01" required />
+        </div>
+
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" [(ngModel)]="gasto.descripcion"
+                placeholder="Descripción del gasto" maxlength="1000" rows="3"></textarea>
+        </div>
+
+        <div class="mensaje-error" *ngIf="error">
+            {{ error }}
+        </div>
+
+        <div class="acciones-formulario">
+            <button type="submit" [disabled]="guardando">
+                {{ guardando ? 'Guardando...' : (gasto.id ? 'Actualizar gasto' : 'Guardar gasto') }}
+            </button>
+
+            <button *ngIf="gasto.id" type="button" class="btn-cancelar" (click)="cancelarEdicion()" [disabled]="guardando">
+                Cancelar
+            </button>
+        </div>
+
+    </form>
+
+</div>
