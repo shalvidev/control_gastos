@@ -12,7 +12,7 @@ class AuthController {
         this.opcionesCookieBase = {
             httpOnly: true,
             secure: esProduccion,
-            sameSite: 'lax',
+            sameSite: esProduccion ? 'none' : 'lax',
             path: '/'
         };
 

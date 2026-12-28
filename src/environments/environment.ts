@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api-gastos.proyectos-mx.com/api'
+  apiUrl: 'https://proper-darkorchid-bee-94.hostingersite.com/api'
 };
