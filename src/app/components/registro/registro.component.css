@@ -94,6 +94,17 @@
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
+.campo-ayuda {
+    margin: 7px 0 0;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
 .error-message {
     color: #b91c1c;
     background: #fef2f2;

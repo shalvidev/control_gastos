@@ -35,6 +35,9 @@
                 <button type="button" class="btn-secundario" (click)="seleccionarVista('gastos')">
                     Ver mis gastos
                 </button>
+                <button type="button" class="btn-secundario" (click)="seleccionarVista('reportes')">
+                    Reportes PDF
+                </button>
             </div>
 
             <div class="recientes" *ngIf="movimientosRecientes.length > 0">
@@ -69,6 +72,14 @@
                 [busquedaInicial]="busquedaActual" (editar)="editarGasto($event)" (eliminar)="eliminarGasto($event)"
                 (cambiarPagina)="cambiarPagina($event)" (buscar)="buscarGastos($event)">
             </app-gasto-list>
+        </section>
+
+        <section *ngIf="vistaActual === 'reportes'" class="seccion-reportes">
+            <app-reportes></app-reportes>
+        </section>
+
+        <section *ngIf="vistaActual === 'perfil'" class="seccion-perfil">
+            <app-perfil (perfilActualizado)="actualizarUsuarioLocal($event)"></app-perfil>
         </section>
 
     </main>

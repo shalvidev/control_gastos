@@ -24,3 +24,21 @@ export interface GastosPaginadosResponse {
     pagination: PaginacionGastos;
     resumen: ResumenGastos;
 }
+
+export type TipoPeriodoReporte = 'semanal' | 'quincenal' | 'mensual' | 'personalizado';
+
+export interface ResumenReporteGastos {
+    totalRegistros: number;
+    totalMonto: number;
+    promedioMonto: number;
+}
+
+export interface ReporteGastosResponse {
+    tipo: TipoPeriodoReporte;
+    tipoLabel: string;
+    fechaInicio: string;
+    fechaFin: string;
+    etiquetaPeriodo: string;
+    resumen: ResumenReporteGastos;
+    items: Gasto[];
+}

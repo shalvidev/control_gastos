@@ -3,12 +3,15 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
 import { Gasto } from '../../models/gasto';
+import { Usuario } from '../../models/usuario';
 import { GastoService } from '../../services/gasto.service';
 import { AuthService } from '../../services/auth.service';
 
 import { GastoFormComponent } from '../gasto-form/gasto-form.component';
 import { GastoListComponent } from '../gasto-list/gasto-list.component';
 import { NavbarComponent, VistaDashboard } from '../navbar/navbar.component';
+import { ReportesComponent } from '../reportes/reportes.component';
+import { PerfilComponent } from '../perfil/perfil.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -17,7 +20,9 @@ import { NavbarComponent, VistaDashboard } from '../navbar/navbar.component';
     CommonModule,
     NavbarComponent,
     GastoFormComponent,
-    GastoListComponent
+    GastoListComponent,
+    ReportesComponent,
+    PerfilComponent
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
@@ -186,6 +191,11 @@ export class DashboardComponent implements OnInit {
         this.mensajeError = error.error?.mensaje || 'No fue posible eliminar el gasto.';
       }
     });
+  }
+
+  actualizarUsuarioLocal(usuario: Usuario): void {
+    this.nombreUsuario = usuario.nombre || '';
+    this.emailUsuario = usuario.email || '';
   }
 
   cerrarSesion(): void {

@@ -84,6 +84,19 @@ class MySqlGastoRepository extends GastoRepositoryPort {
         };
     }
 
+    async findByUsuarioIdAndDateRange({ usuarioId, fechaInicio, fechaFin }) {
+        const [rows] = await this.pool.execute(
+            `SELECT ${COLUMNAS_GASTO}
+             FROM gastos
+             WHERE usuario_id = ?
+               AND fecha_registro >= ?
+               AND fecha_registro < DATE_ADD(?, INTERVAL 1 DAY)
+             ORDER BY fecha_registro ASC, id ASC`,
+            [usuarioId, `${fechaInicio} 00:00:00`, fechaFin]
+        );
+        return rows;
+    }
+
     async create({ usuarioId, producto, precio, descripcion }) {
         const [result] = await this.pool.execute(
             `INSERT INTO gastos

@@ -10,6 +10,10 @@ class GastoRepositoryPort {
         throw new Error('Método findPaginatedByUsuarioId no implementado.');
     }
 
+    async findByUsuarioIdAndDateRange() {
+        throw new Error('Método findByUsuarioIdAndDateRange no implementado.');
+    }
+
     async create() {
         throw new Error('Método create no implementado.');
     }

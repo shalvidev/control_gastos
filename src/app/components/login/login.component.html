@@ -29,6 +29,10 @@
                     placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
             </div>
 
+            <div class="forgot-link">
+                <a routerLink="/olvide-password">¿Olvidaste tu contraseña?</a>
+            </div>
+
             <div class="error-message" *ngIf="error">
                 {{ error }}
             </div>

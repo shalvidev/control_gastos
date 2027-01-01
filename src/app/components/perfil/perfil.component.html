@@ -1,0 +1,62 @@
+<div class="perfil-grid">
+    <section class="perfil-card">
+        <h2>Mi perfil</h2>
+        <p class="subtitulo">Actualiza tu nombre visible en la aplicación y en tus reportes PDF.</p>
+
+        <form (ngSubmit)="guardarNombre()" #perfilForm="ngForm">
+            <div class="campo">
+                <label for="perfil-email">Correo electrónico</label>
+                <input id="perfil-email" type="email" [value]="email" disabled />
+            </div>
+
+            <div class="campo">
+                <label for="perfil-nombre">Nombre</label>
+                <input id="perfil-nombre" name="nombre" type="text" [(ngModel)]="nombre" maxlength="100" required
+                    placeholder="Tu nombre" />
+            </div>
+
+            <p class="meta" *ngIf="fechaRegistro">
+                Cuenta registrada el {{ fechaRegistro | date:'dd/MM/yyyy' }}
+            </p>
+
+            <div class="alerta alerta-error" *ngIf="errorNombre" role="alert">{{ errorNombre }}</div>
+            <div class="alerta alerta-exito" *ngIf="exitoNombre" role="status">{{ exitoNombre }}</div>
+
+            <button type="submit" class="btn-primario" [disabled]="guardandoNombre || perfilForm.invalid">
+                {{ guardandoNombre ? 'Guardando...' : 'Guardar nombre' }}
+            </button>
+        </form>
+    </section>
+
+    <section class="perfil-card">
+        <h2>Cambiar contraseña</h2>
+        <p class="subtitulo">Usa una contraseña de al menos 8 caracteres diferente a la actual.</p>
+
+        <form (ngSubmit)="cambiarPassword()" #passwordForm="ngForm">
+            <div class="campo">
+                <label for="pass-actual">Contraseña actual</label>
+                <input id="pass-actual" name="passwordActual" type="password" [(ngModel)]="passwordActual"
+                    autocomplete="current-password" required placeholder="Ingresa tu contraseña actual" />
+            </div>
+
+            <div class="campo">
+                <label for="pass-nueva">Nueva contraseña</label>
+                <input id="pass-nueva" name="passwordNueva" type="password" [(ngModel)]="passwordNueva"
+                    autocomplete="new-password" minlength="8" required placeholder="Mínimo 8 caracteres" />
+            </div>
+
+            <div class="campo">
+                <label for="pass-confirmar">Confirmar nueva contraseña</label>
+                <input id="pass-confirmar" name="confirmarPassword" type="password" [(ngModel)]="confirmarPassword"
+                    autocomplete="new-password" required placeholder="Repite la nueva contraseña" />
+            </div>
+
+            <div class="alerta alerta-error" *ngIf="errorPassword" role="alert">{{ errorPassword }}</div>
+            <div class="alerta alerta-exito" *ngIf="exitoPassword" role="status">{{ exitoPassword }}</div>
+
+            <button type="submit" class="btn-primario" [disabled]="guardandoPassword || passwordForm.invalid">
+                {{ guardandoPassword ? 'Actualizando...' : 'Actualizar contraseña' }}
+            </button>
+        </form>
+    </section>
+</div>

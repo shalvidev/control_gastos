@@ -11,6 +11,10 @@ class UsuarioRepositoryPort {
         throw new Error('Método findByEmail no implementado.');
     }
 
+    async findById() {
+        throw new Error('Método findById no implementado.');
+    }
+
     async findPublicById() {
         throw new Error('Método findPublicById no implementado.');
     }
@@ -21,6 +25,14 @@ class UsuarioRepositoryPort {
 
     async create() {
         throw new Error('Método create no implementado.');
+    }
+
+    async updateNombreById() {
+        throw new Error('Método updateNombreById no implementado.');
+    }
+
+    async updatePasswordById() {
+        throw new Error('Método updatePasswordById no implementado.');
     }
 }
 

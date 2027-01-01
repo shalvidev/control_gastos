@@ -94,6 +94,22 @@
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
+.forgot-link {
+    text-align: right;
+    margin: -10px 0 18px;
+}
+
+.forgot-link a {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-link a:hover {
+    text-decoration: underline;
+}
+
 .error-message {
     color: #b91c1c;
     background: #fef2f2;

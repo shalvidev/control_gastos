@@ -20,12 +20,20 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         const esRutaPublicaAuth =
           req.url.includes('/auth/login') ||
           req.url.includes('/auth/register') ||
-          req.url.includes('/auth/logout');
+          req.url.includes('/auth/logout') ||
+          req.url.includes('/auth/forgot-password') ||
+          req.url.includes('/auth/reset-password');
 
         if (!esRutaPublicaAuth) {
           injector.get(AuthService).establecerUsuario(null);
           const urlActual = router.url;
-          if (!urlActual.startsWith('/login') && !urlActual.startsWith('/registro')) {
+          const enVistaPublica =
+            urlActual.startsWith('/login') ||
+            urlActual.startsWith('/registro') ||
+            urlActual.startsWith('/olvide-password') ||
+            urlActual.startsWith('/restablecer-password');
+
+          if (!enVistaPublica) {
             router.navigate(['/login']);
           }
         }

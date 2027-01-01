@@ -1,7 +1,7 @@
 import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-export type VistaDashboard = 'resumen' | 'registrar' | 'gastos';
+export type VistaDashboard = 'resumen' | 'registrar' | 'gastos' | 'reportes' | 'perfil';
 
 @Component({
   selector: 'app-navbar',

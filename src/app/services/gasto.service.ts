@@ -1,7 +1,12 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Gasto, GastosPaginadosResponse } from '../models/gasto';
+import {
+  Gasto,
+  GastosPaginadosResponse,
+  ReporteGastosResponse,
+  TipoPeriodoReporte
+} from '../models/gasto';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -56,6 +61,43 @@ export class GastoService {
     return this.http.delete<void>(
       `${this.apiUrl}/${id}`,
       { withCredentials: true }
+    );
+  }
+
+  obtenerReporteGastos(filtros: {
+    tipo: TipoPeriodoReporte;
+    fechaInicio: string;
+    fechaFin: string;
+  }): Observable<ReporteGastosResponse> {
+    const params = new HttpParams()
+      .set('tipo', filtros.tipo)
+      .set('fechaInicio', filtros.fechaInicio)
+      .set('fechaFin', filtros.fechaFin);
+
+    return this.http.get<ReporteGastosResponse>(
+      `${this.apiUrl}/reporte`,
+      { params, withCredentials: true }
+    );
+  }
+
+  descargarReportePdf(filtros: {
+    tipo: TipoPeriodoReporte;
+    fechaInicio: string;
+    fechaFin: string;
+  }): Observable<HttpResponse<Blob>> {
+    const params = new HttpParams()
+      .set('tipo', filtros.tipo)
+      .set('fechaInicio', filtros.fechaInicio)
+      .set('fechaFin', filtros.fechaFin);
+
+    return this.http.get(
+      `${this.apiUrl}/reporte/pdf`,
+      {
+        params,
+        withCredentials: true,
+        observe: 'response',
+        responseType: 'blob'
+      }
     );
   }
 }

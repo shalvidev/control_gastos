@@ -3,12 +3,16 @@ class GastosController {
         listarGastosUseCase,
         crearGastoUseCase,
         actualizarGastoUseCase,
-        eliminarGastoUseCase
+        eliminarGastoUseCase,
+        obtenerReporteGastosUseCase,
+        generarReportePdfUseCase
     }) {
         this.listarGastosUseCase = listarGastosUseCase;
         this.crearGastoUseCase = crearGastoUseCase;
         this.actualizarGastoUseCase = actualizarGastoUseCase;
         this.eliminarGastoUseCase = eliminarGastoUseCase;
+        this.obtenerReporteGastosUseCase = obtenerReporteGastosUseCase;
+        this.generarReportePdfUseCase = generarReportePdfUseCase;
     }
 
     listar = async (req, res, next) => {
@@ -59,6 +63,37 @@ class GastosController {
             return res.json({
                 mensaje: 'Gasto eliminado correctamente.'
             });
+        } catch (error) {
+            next(error);
+        }
+    };
+
+    obtenerReporte = async (req, res, next) => {
+        try {
+            const reporte = await this.obtenerReporteGastosUseCase.execute({
+                usuarioId: req.user.id,
+                tipo: req.query.tipo,
+                fechaInicio: req.query.fechaInicio,
+                fechaFin: req.query.fechaFin
+            });
+            return res.json(reporte);
+        } catch (error) {
+            next(error);
+        }
+    };
+
+    descargarReportePdf = async (req, res, next) => {
+        try {
+            const { buffer, nombreArchivo } = await this.generarReportePdfUseCase.execute({
+                usuario: req.user,
+                tipo: req.query.tipo,
+                fechaInicio: req.query.fechaInicio,
+                fechaFin: req.query.fechaFin
+            });
+            res.setHeader('Content-Type', 'application/pdf');
+            res.setHeader('Content-Disposition', `attachment; filename="${nombreArchivo}"`);
+            res.setHeader('Content-Length', buffer.length);
+            return res.status(200).send(buffer);
         } catch (error) {
             next(error);
         }

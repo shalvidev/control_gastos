@@ -1,0 +1,53 @@
+.reportes-contenedor{background:#fff;padding:22px;border-radius:14px;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.reportes-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+h2{margin:0;color:#0f172a;font-size:20px}
+.subtitulo{margin:4px 0 0;color:#64748b;font-size:13px}
+.btn-pdf{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.btn-pdf:hover:not(:disabled){background:#1d4ed8}
+.btn-pdf:disabled,.btn-nav:disabled{opacity:.58;cursor:not-allowed}
+.alerta-error{margin-bottom:16px;padding:11px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:14px}
+.filtros-panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:18px}
+.tabs-periodo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px;background:#e2e8f0;border-radius:9px;margin-bottom:14px}
+.tab-btn{border:0;background:transparent;color:#475569;padding:9px 12px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer}
+.tab-btn.activo{background:#fff;color:#2563eb;box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.controles-fecha{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.selector-central{flex:1;min-width:210px;display:flex;flex-direction:column;gap:5px}
+.selector-central label{font-size:12px;font-weight:700;color:#475569}
+.selector-central input{padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;color:#0f172a}
+.rango-personalizado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.campo-fecha{display:flex;flex-direction:column;gap:5px}
+.quincena-inputs{display:flex;gap:8px;flex-wrap:wrap}
+.quincena-inputs input{flex:1;min-width:140px}
+.quincena-toggle{display:inline-flex;gap:4px}
+.quincena-toggle button,.btn-nav{border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.quincena-toggle button{padding:8px 10px;color:#334155}
+.quincena-toggle button.activo{background:#eff6ff;border-color:#2563eb;color:#2563eb}
+.btn-nav{padding:9px 13px;color:#1e293b}
+.btn-nav:hover:not(:disabled){background:#f1f5f9}
+.rango-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0}
+.rango-texto{font-size:13px;color:#334155}
+.btn-hoy{border:0;background:transparent;color:#2563eb;font-size:13px;font-weight:700;cursor:pointer;padding:2px 4px}
+.resumen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.resumen-card{padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+.resumen-card span{display:block;font-size:12px;color:#64748b;margin-bottom:6px}
+.resumen-card strong{font-size:20px;color:#0f172a;overflow-wrap:anywhere}
+.resumen-card .monto-principal{color:#2563eb}
+.estado-vacio{padding:28px 16px;text-align:center;color:#64748b;border:1px dashed #cbd5e1;border-radius:12px}
+.estado-vacio p{margin:0 0 6px;font-weight:600;color:#334155}
+.estado-vacio span{font-size:13px}
+.tabla-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:14px}
+th{background:#f8fafc;color:#334155;font-size:12.5px}
+td{color:#475569}
+.col-fecha{white-space:nowrap;color:#64748b}
+.col-producto{font-weight:600;color:#0f172a}
+.col-monto{text-align:right;font-weight:700;color:#0f172a;white-space:nowrap}
+.cards-movil{display:none;flex-direction:column;gap:10px}
+.gasto-card{padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.card-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.card-top strong{color:#0f172a;font-size:14px}
+.card-monto{color:#2563eb;font-weight:700;font-size:14px;white-space:nowrap}
+.card-desc{margin:0 0 6px;font-size:13px;color:#64748b}
+.card-fecha{font-size:12px;color:#94a3b8}
+@media(max-width:640px){.reportes-contenedor{padding:16px}.tabs-periodo,.rango-personalizado{grid-template-columns:repeat(2,1fr)}.rango-personalizado{grid-template-columns:1fr}.btn-pdf{width:100%;justify-content:center}.resumen-grid{grid-template-columns:1fr}.tabla-wrap{display:none}.cards-movil{display:flex}}

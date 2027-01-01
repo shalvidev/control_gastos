@@ -14,6 +14,16 @@ export const routes: Routes = [
             import('./components/registro/registro.component').then(m => m.RegistroComponent)
     },
     {
+        path: 'olvide-password',
+        loadComponent: () =>
+            import('./components/olvide-password/olvide-password.component').then(m => m.OlvidePasswordComponent)
+    },
+    {
+        path: 'restablecer-password',
+        loadComponent: () =>
+            import('./components/restablecer-password/restablecer-password.component').then(m => m.RestablecerPasswordComponent)
+    },
+    {
         path: 'dashboard',
         canActivate: [authGuard],
         loadComponent: () =>

@@ -29,7 +29,8 @@ function crearApp({ config, authRouter, gastosRouter }) {
         },
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-        allowedHeaders: ['Content-Type']
+        allowedHeaders: ['Content-Type'],
+        exposedHeaders: ['Content-Disposition']
     }));
 
     app.use('/api', crearValidacionOrigenApi(config.origenesPermitidos));

@@ -71,6 +71,50 @@ export class AuthService {
         );
     }
 
+    // Actualizar nombre del perfil
+    actualizarPerfil(nombre: string): Observable<AuthResponse> {
+        return this.http.put<AuthResponse>(
+            `${this.apiUrl}/profile`,
+            { nombre },
+            { withCredentials: true }
+        ).pipe(
+            tap(respuesta => this.usuarioActual.next(respuesta.usuario))
+        );
+    }
+
+    // Cambiar contraseña con sesión activa
+    cambiarPassword(datos: {
+        passwordActual: string;
+        passwordNueva: string;
+    }): Observable<{ mensaje: string }> {
+        return this.http.put<{ mensaje: string }>(
+            `${this.apiUrl}/password`,
+            datos,
+            { withCredentials: true }
+        );
+    }
+
+    // Solicitar enlace de recuperación de contraseña
+    solicitarRecuperacionPassword(email: string): Observable<{ mensaje: string }> {
+        return this.http.post<{ mensaje: string }>(
+            `${this.apiUrl}/forgot-password`,
+            { email },
+            { withCredentials: true }
+        );
+    }
+
+    // Restablecer contraseña con token del correo
+    restablecerPassword(datos: {
+        token: string;
+        passwordNueva: string;
+    }): Observable<{ mensaje: string }> {
+        return this.http.post<{ mensaje: string }>(
+            `${this.apiUrl}/reset-password`,
+            datos,
+            { withCredentials: true }
+        );
+    }
+
     // Consultar usuario en memoria
     get usuario(): Usuario | null {
         return this.usuarioActual.value;
